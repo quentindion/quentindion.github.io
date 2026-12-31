@@ -66,7 +66,7 @@ export default function TimelineDot ({timelineRef, className}: {className?: stri
     return <div className="relative">
         <motion.div className="relative rounded-full size-6 bg-background" />
         <motion.div ref={ref} initial={{ scale: 1 }} animate={controls} 
-            className={cn("absolute rounded-full border-border transition-colors bg-current shadow-foreground", className)}
+            className={cn("absolute rounded-full border-border bg-current shadow-foreground", className)}
             style={{
                 width: isMounted ? size : 16,
                 height: isMounted ? size : 16,

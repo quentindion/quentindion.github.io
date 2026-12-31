@@ -12,10 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     <script>
-        window.isDark=()=>(localStorage.theme === "dark" || (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches))
-        window.applyTheme=()=>document.documentElement.classList.toggle("dark", window.isDark())
+        window.isDark = () => (localStorage.theme ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : undefined)) === "dark"
+        window.applyTheme = () => document.documentElement.classList.toggle("dark", window.isDark())
         window.applyTheme();
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", window.applyTheme);
     </script>
   </head>
   <body>

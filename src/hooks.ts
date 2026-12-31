@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { MouseEvent, useEffect, useRef, useState } from 'react';
 import { DOMKeyframesDefinition, animate } from 'framer-motion';
 import { useLocalStorage, useCopyToClipboard as useOriginalCopyToClipboard } from "react-use";
 
@@ -6,25 +6,61 @@ export type Theme = undefined | "light" | "dark";
 
 export function useTheme() {
 
-    const [theme, setTheme] = useState<Theme>(window.isDark() ? "dark" : "light");
-    
+    const [theme, setTheme] = useState<Required<Theme>>(window.isDark() ? "dark" : "light");
     const [storedTheme, setStoredTheme, removeStoredTheme] = useLocalStorage<Theme>("theme", undefined);
 
-    const toggleTheme = () => {
+    useEffect(() => {
+        const onChange = () => {
+            console.log("on media change")
+        }
+    
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", onChange);
+    
+        return () => {
+            window.matchMedia("(prefers-color-scheme: dark)").removeEventListener("change", onChange);
+        }
+    }, []);
 
-        if(storedTheme === undefined && window.matchMedia("screen and (prefers-color-scheme: dark)").matches)
-            setStoredTheme("light");
-        else if(storedTheme === undefined && !window.matchMedia("screen and (prefers-color-scheme: dark)").matches)
-            setStoredTheme("dark");
-        else
-            removeStoredTheme();
+    const toggleTheme = (event: MouseEvent<HTMLElement>) => {
 
-        window.applyTheme();
+        const apply = () => {
+            if(storedTheme === undefined && window.matchMedia("screen and (prefers-color-scheme: dark)").matches)
+                setStoredTheme("light");
+            else if(storedTheme === undefined && !window.matchMedia("screen and (prefers-color-scheme: dark)").matches)
+                setStoredTheme("dark");
+            else
+                removeStoredTheme();
+
+            window.applyTheme();
+        }
+
+        if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            apply();
+            return;
+        }
+
+        const {left, top, width, height} = event.currentTarget.getBoundingClientRect();
+        const x = left + width / 2;
+        const y = top + height / 2;
+        const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+        document.startViewTransition(apply).ready.then(() => {
+            document.documentElement.animate(
+                {
+                    clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
+                },
+                {
+                    duration: 500,
+                    easing: "ease-out",
+                    pseudoElement: "::view-transition-new(root)"
+                }
+            );
+        }).catch(() => {  });
     }
 
-    useEffect(() => { setTheme(storedTheme); }, [storedTheme]);
+    useEffect(() => { setTheme(window.isDark() ? "dark" : "light"); }, [storedTheme]);
 
-    return [theme, toggleTheme] as [typeof theme, typeof toggleTheme];
+    return [theme === "dark", toggleTheme] as const;
 }
 
 export function useCopyToClipboard() {

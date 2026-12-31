@@ -105,14 +105,7 @@ export default function App () {
         {Icon: TailwindCssIcon, className: "fill-[#06B6D4]", name: "Tailwind CSS"}
     ], []);
 
-    const [theme, toggleTheme] = useTheme();
-
-    const isDarkMode = useMemo(() => {
-        if (typeof window === "undefined")
-            return false;
-
-        return (theme === "dark") || (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    }, [theme]);
+    const [isDarkMode, toggleTheme] = useTheme();
 
     const animateVariants = useMemo(() => ({
         ".motion-fade": {initial: { opacity: 0 }, animate: { opacity: 1 }},
@@ -157,7 +150,7 @@ export default function App () {
                 <feDisplacementMap in="SourceGraphic" in2="softMap" scale="200" xChannelSelector="R" yChannelSelector="G"/>
             </filter>
         </svg>
-        <div className="absolute flex w-full justify-center">
+        <div className="absolute flex w-full justify-center pointer-events-none">
             <div className="container h-240 px-8">
                 <PatternWaves
                     preset="silk"
@@ -199,17 +192,17 @@ export default function App () {
                         </div>
                         <div className="motion-fade-up">
                             <a className="button button--ripple group" href="https://www.youtube.com/@vs2kf" role="button" aria-label="Youtube">
-                                <YoutubeIcon className="-ml-2 mr-1 size-5 fill-current youtube-icon transition-[fill] group-hover:fill-[#ff0000]" /> Youtube
+                                <YoutubeIcon className="-ml-2 mr-1 size-5 fill-current transition-[fill] duration-750 youtube-icon group-hover:fill-[#ff0000]" /> Youtube
                             </a>
                         </div>
                         <div className="motion-fade-up">
                             <a className="button button--ripple group" href="https://www.linkedin.com/in/quentindion" role="button" aria-label="LinkedIn">
-                                <LinkedinIcon className="-ml-2 mr-1 size-5 fill-current youtube-icon transition-[fill] group-hover:fill-[#0A66C2]" /> LinkedIn
+                                <LinkedinIcon className="-ml-2 mr-1 size-5 fill-current transition-[fill] duration-750 youtube-icon group-hover:fill-[#0A66C2]" /> LinkedIn
                             </a>
                         </div>
                         <div className="motion-fade-up">
                             <a className="button button--ripple" onClick={copyContact} role="button" aria-label="Mail">
-                                <AtSignIcon className="-ml-2 mr-1 size-5 transition-colors" /> Contact
+                                <AtSignIcon className="-ml-2 mr-1 size-5" /> Contact
                             </a>
                         </div>
                     </nav>

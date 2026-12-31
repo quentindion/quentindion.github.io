@@ -21,7 +21,7 @@ export default function Card ({children, className, mousePosition}: CardProps) {
     const relativeY = useTransform<number, string>([mousePosition.y, scrollY], ([y]) => `${y - (bounds()?.top ?? 0)}px`);
 
     return <motion.div ref={ref} className={cn("card", className)} style={{"--spotlight-x": relativeX, "--spotlight-y": relativeY}}>
-        <div className="relative p-4 size-full rounded-[inherit] transition-all
+        <div className="relative p-4 size-full rounded-[inherit]
             dark:bg-background bg-background/98 not-dark:backdrop-blur-xl">
             {children}
         </div>

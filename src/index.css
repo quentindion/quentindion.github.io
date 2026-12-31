@@ -2,6 +2,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
 @theme {
 
     --font-sans: "Inter", sans-serif;
@@ -86,6 +92,7 @@
     @apply relative inline-flex items-center text-sm font-semibold px-5 h-10 gap-2 cursor-pointer no-underline
         rounded-2xl ring-1 ring-foreground/15 bg-glass select-none
         transition-[scale,color]
+        duration-[150ms,750ms]
         sm:hover:scale-105
         active:scale-95 sm:active:scale-100;
 }
